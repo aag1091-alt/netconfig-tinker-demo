@@ -1,5 +1,7 @@
 # NetConfig Tinker Demo — train and publish a LoRA model with Tinker
 
+[NetConfig research](https://www.avinashgosavi.com/netconfig/) by [Avinash Gosavi](https://www.avinashgosavi.com/about/) ([aag1091](https://huggingface.co/aag1091))
+
 A minimal, copyable version of the workflow from the blog post
 [Training a model with Tinker](https://www.avinashgosavi.com/post/training-a-model-with-tinker/):
 make checked data → train a LoRA adapter on

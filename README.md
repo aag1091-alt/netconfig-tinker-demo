@@ -24,11 +24,19 @@ This starts a hosted training run with one epoch, LoRA rank 32 and batches of 32
 
 ## Optional publication
 
-Export your adapter and review every file in its folder. The upload script sends the entire folder to an existing Hugging Face model repository and may fill in a missing base model name in adapter_config.json. Sign in to Hugging Face and replace both example arguments before running it.
+Export your adapter and review every file in its folder. The script fills in a missing base model name in adapter_config.json. Outside managed NetConfig releases it uploads the entire folder to an existing Hugging Face model repository. Sign in to Hugging Face and replace both example arguments before running it.
 
 ```sh
 python publish_to_hf.py --adapter ./adapter --repo your-name/your-model
 ```
+
+### Automatic NetConfig releases
+
+For a public aag1091/netconfig-* repository, uploading an adapter at the root is a stable release. Use --path-in-repo checkpoints/<name> for experiments. This bypasses release tagging. Existing experimental, retired and prerelease tags block stable publication.
+
+The managed upload publishes adapter_model.safetensors, adapter_config.json, the local README.md if supplied (otherwise the existing card), a version manifest and any generated comparison CSV in one commit. It derives a build label from the adapter and config, preserves the date on retries, and sets the stable, version and release date tags. Use --version v72 only if you want a particular label.
+
+The uploader looks for scores.json in the adapter folder. Use --scores for a saved aggregate file elsewhere. Supply only scores for this evaluation. The supported structure is {"results":{"v72":{"schema":{"correct":2,"total":3}}}}. Identity metadata and raw predictions stay out of the managed upload. Without saved scores, no new comparison is published. The [benchmark workflow](https://github.com/aag1091-alt/netconfig-stateful-bench/actions/workflows/comparisons.yml) imports public release tables every six hours before the [site refresh](https://slm.aag1091.com/).
 
 Document your data, scores and limitations. Passing a schema check does not prove a switch will accept the change.
 
